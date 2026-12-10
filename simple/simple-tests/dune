@@ -57,3 +57,9 @@
  (modules weakretain)
  (modes native)
  (ocamlopt_flags (:standard -O3)))
+
+(executable
+ (name large_alloc_churn)
+ (modules large_alloc_churn)
+ (modes native)
+ (ocamlopt_flags (:standard -O3)))

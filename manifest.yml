@@ -598,6 +598,10 @@ programs:
     suite: sandmark-sequential
     path: simple/simple-tests
     args: "20000000"
+  large_alloc_churn:
+    suite: sandmark-sequential
+    path: simple/simple-tests
+    args: "2500000"
   capi_no_args_alloc:
     suite: sandmark-sequential
     path: simple/capi
