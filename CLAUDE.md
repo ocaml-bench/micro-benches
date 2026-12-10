@@ -10,7 +10,7 @@ backlog.
 
 - Standalone OCaml **micro-benchmarks** ported from
   [sandmark](https://github.com/ocaml-bench/sandmark), each built as its own
-  binary by its own `<name>.build.sh`. 196 programs from 117 build scripts,
+  binary by its own `<name>.build.sh`. 197 programs from 123 build scripts,
   in `simple/`, `with_deps/`, `with_packages/` and `multicore/`.
 - Its sibling is `~/macro-benches` (real-world programs, vendored deps,
   input-size ladders). Same build-script contract, same env-var names,
@@ -22,7 +22,7 @@ backlog.
   `OCamlMulticoreBenchmarkSuite`): for each (benchmark, runtime) it activates the
   runtime's opam switch and runs the benchmark's `<name>.build.sh`.
 - `manifest.yml` is **the program list** — name → path, build script, args. It
-  exists because 196 programs come from 117 scripts (twelve `string_bench_*`
+  exists because 197 programs come from 123 scripts (twelve `string_bench_*`
   programs share one script and differ only in arguments), so the scripts alone
   don't tell you what programs exist or how to run them. Before it existed, that
   list lived only in running-ng and this repo could not test itself.

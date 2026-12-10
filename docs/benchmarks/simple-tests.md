@@ -1,7 +1,8 @@
 # simple/simple-tests — allocation, laziness, weak refs, finalisers
 
-Sandmark's `benchmarks/simple-tests/` suite: small stdlib-only benchmarks covering
-allocation, lazy evaluation, stacks, finalizers, and weak/ephemeron tables.
+Mostly Sandmark's `benchmarks/simple-tests/` suite: small stdlib-only benchmarks covering
+allocation, lazy evaluation, stacks, finalizers, and weak/ephemeron tables. It may also
+contain other simple micro-benchmarks.
 
 ### alloc
 - **Source:** sandmark `benchmarks/simple-tests/alloc.ml`
@@ -56,6 +57,12 @@ allocation, lazy evaluation, stacks, finalizers, and weak/ephemeron tables.
 - **Build:** ocamlopt (stdlib only)
 - **Args:** `<percent> <size> [rounds]`: 10M records allocated per round, `percent`% of them stored in a `size`-slot `Weak.t` used as a ring (rounds default 1).
 - **Description:** Weak pointer retention: allocates objects and checks how many survive GC through a `Weak.t` array.
+
+### large_alloc_churn
+- **Source:** new (not from sandmark), written for a comparison of C allocators
+- **Build:** ocamlopt (stdlib only)
+- **Args:** `[iterations]`: default 2500000. Each iteration replaces one of 256 live float arrays (200 to 20,200 words), and every 8th iteration one of 256 live float64 Bigarrays (1,024 to 201,023 elements).
+- **Description:** Churns large blocks. Since OCaml 5, every block above 128 words is its own `malloc`, and Bigarray data always is, so this stresses the C allocator's large-block path (glibc's mmap and trim thresholds, page faults) rather than the GC.
 
 ### weak_htbl
 - **Source:** sandmark `benchmarks/simple-tests/weak_htbl.ml`

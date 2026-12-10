@@ -19,7 +19,7 @@ small, documented contract. You can use it two ways:
 
 ## The benchmarks
 
-196 programs built from 122 build scripts, 195 of which run on stock OCaml
+197 programs built from 123 build scripts, 196 of which run on stock OCaml
 (`oxcaml_prefetch` needs OxCaml). Many programs share a script and differ only
 in arguments: one `stdlib/string_bench.build.sh` backs twelve
 `string_bench_*` programs, one `capi.build.sh` backs six. The authoritative list
