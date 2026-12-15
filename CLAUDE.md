@@ -101,7 +101,7 @@ bash scripts/test-runtimes.sh 5.5.0 trunk-c0f8c8ce       # activates switches it
 ```
 
 `test-runtimes.sh NAME…` maps each `NAME` to the opam switch
-`running-ng-ocaml-NAME` and the binary tag `ocaml-NAME`, which is exactly what
+`running-ng-ocaml-NAME` and the runtime name `ocaml-NAME`, which is exactly what
 running-ng produces — so the two leave interchangeable trees. It never creates a
 switch; a missing one is reported and skipped.
 
@@ -164,7 +164,7 @@ on other branch pushes. Two legs — `stable` (5.5.0, gates) and `trunk`
 `RUNNING_OCAML_RUNTIME_NAME: ci` so binaries land as `<program>-ci`.
 
 **CI runs every program, not a subset.** macro-benches flags a `ci_run:` subset
-because its large rungs don't fit a hosted runner; here the whole suite runs in
+because its large input sizes don't fit a hosted runner; here the whole suite runs in
 **~4.5 min** of wall time (263s for 195 programs, measured 2026-08-10 with
 `_build` warm) and builds in ~21s, so there is nothing to gain by choosing
 favourites and a whole class of "the benchmark CI skipped was the broken one" to

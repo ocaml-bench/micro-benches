@@ -185,4 +185,4 @@ version constraints.
 - `scripts/test-runtimes.sh` — how the table at the top of this file is produced
 - `SANDMARK_ADAPTATIONS.md` — source changes made during the port
 - `~/running-ng/src/running/config/base/ocaml/micro_base.yml` — the suite definition sweeps run from
-- `~/running-ng/src/running/config/experiments/e2e_micro_5.5.0_vs_trunk.yml` — full-suite 5.5.0 vs trunk
+- `~/running-ng/src/running/config/experiments/e2e_micro_5.5.0_vs_trunk.yml` — the whole suite, 5.5.0 vs trunk
